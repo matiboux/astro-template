@@ -11,7 +11,6 @@
   "workspaceFolder": "/workdir",
   "overrideCommand": true,
   "postCreateCommand": "git config --global --add safe.directory /workdir",
-  "postStartCommand": "if test -f runtime/memory-sync.json; then umask 077; nohup scripts/hermes_memory_sync.py --watch >> runtime/memory-sync.log 2>&1 </dev/null & fi",
   "shutdownAction": "stopContainer",
   "forwardPorts": [4321],
   "portsAttributes": {
