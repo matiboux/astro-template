@@ -281,7 +281,7 @@ jobs:
   # Lint Docker job
   lint-docker:
     name: Lint Docker
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     timeout-minutes: 10
 
     # Only run if:
