@@ -130,7 +130,7 @@ jobs:
   # Test Unit job
   test-unit:
     name: Test Unit
-    runs-on: ubuntu-slim
+    runs-on: ubuntu-latest
     timeout-minutes: 15
 
     # Only run if:
@@ -281,7 +281,7 @@ jobs:
   # Lint Docker job
   lint-docker:
     name: Lint Docker
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     timeout-minutes: 10
 
     # Only run if:
@@ -299,6 +299,20 @@ jobs:
 
       - name: Checkout
         uses: actions/checkout@v7
+
+      # Dependency steps
+
+      - name: Install hadolint
+        env:
+          HADOLINT_VERSION: v2.15.1
+        run: |
+          # Install hadolint binary
+          mkdir -p "${HOME}/.local/bin"
+          curl -fsSL -o "${HOME}/.local/bin/hadolint" \
+            "https://github.com/hadolint/hadolint/releases/download/${HADOLINT_VERSION}/hadolint-linux-x86_64"
+          chmod +x "${HOME}/.local/bin/hadolint"
+          echo "${HOME}/.local/bin" >> "${GITHUB_PATH}"
+          hadolint --version
 
       # Execution steps
 
