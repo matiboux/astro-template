@@ -130,7 +130,7 @@ jobs:
   # Test Unit job
   test-unit:
     name: Test Unit
-    runs-on: ubuntu-slim
+    runs-on: ubuntu-latest
     timeout-minutes: 15
 
     # Only run if:
