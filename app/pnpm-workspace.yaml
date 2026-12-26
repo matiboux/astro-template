@@ -2,3 +2,5 @@ allowBuilds:
   '@parcel/watcher': false
   esbuild: false
   sharp: false
+overrides:
+  css-select@<7.0.0: ^7.0.0
