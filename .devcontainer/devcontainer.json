@@ -7,7 +7,7 @@
     }
   },
   "workspaceMount": "type=bind,source=${localWorkspaceFolder},target=/workdir,consistency=cached",
-  "runArgs": ["--workdir", "/workdir"],
+  "runArgs": ["--workdir=/workdir"],
   "workspaceFolder": "/workdir",
   "overrideCommand": true,
   "postCreateCommand": "git config --global --add safe.directory /workdir",
